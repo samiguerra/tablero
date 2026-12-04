@@ -1,0 +1,57 @@
+# Proceso automático del tablero.
+# Cada cierto tiempo: corre actualizar.py y publica la página en GitHub Pages.
+name: Actualizar tablero
+
+on:
+  schedule:
+    # Las horas de GitHub están en UTC (Quito = UTC-5).
+    - cron: "*/10 10-15 * * *"   # cada 10 min de 5:00 a 10:59 en Quito (las mañanas)
+    - cron: "0 16-23,0-9 * * *"  # cada hora el resto del día
+  workflow_dispatch:               # botón "Run workflow" para correrlo a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tablero
+  cancel-in-progress: true
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install cryptography
+
+      - name: Armar los datos (cifrados)
+        env:
+          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
+          D2L_ICS: ${{ secrets.D2L_ICS }}
+          OUTLOOK_ICS: ${{ secrets.OUTLOOK_ICS }}
+          TOMTOM_KEY: ${{ secrets.TOMTOM_KEY }}
+          ORIGEN: ${{ secrets.ORIGEN }}
+          DESTINO: ${{ secrets.DESTINO }}
+          CLAVE: ${{ secrets.CLAVE }}
+        run: python actualizar.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
