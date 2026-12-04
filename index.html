@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buenos días, Samanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: suave, cálido, en calma — despertar con luz, no con alarma
+   IDEA: lámpara de amanecer: el cielo cambia con la hora; encima, tres columnas como el boceto de Samanta
+   PICTURE: la hora gigante y la cuenta regresiva para salir, sobre el resplandor del sol
+   COLOUR+TYPE: amanecer índigo → malva → durazno → dorado (cambia con la hora). Fraunces para leer, Outfit delgada para números
+   LAYOUT: 3 columnas — [hora · salir · cómo vas] [deberes hoy · semana] [temas de estudio · cuenta regresiva de exámenes] */
+:root{color-scheme:dark;--s1:#16143a;--s2:#4b2f6b;--s3:#c9667a;--s4:#ffb27a;--sun:#ffd9a0;--ink:#fff;--soft:rgb(255 255 255/.74);--faint:rgb(255 255 255/.52);--glass:rgb(255 255 255/.11);--edge:rgb(255 255 255/.22);--line:rgb(255 255 255/.16);--hot:#ffd9cc;--hotbg:rgb(255 120 100/.3)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:400 clamp(15px,1.05vw,23px)/1.4 Fraunces,Georgia,serif;overflow-x:clip;background:var(--s1)}
+.num{font-family:Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 38%,var(--s3) 72%,var(--s4) 100%);transition:background 60s}
+.sun{position:fixed;z-index:-1;left:18%;top:var(--sy,62%);width:70vmax;height:70vmax;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,rgb(255 217 160/.5) 9%,rgb(255 180 140/.2) 26%,transparent 55%);filter:blur(8px);animation:br 9s ease-in-out infinite;transition:top 60s}
+@keyframes br{50%{opacity:.82;scale:1.04}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="lock" id="lock" hidden><div><h2>Tablero de la mañana</h2><p>Falta la clave. Abre la dirección completa, la que termina en <b>#k=…</b></p></div></div>
+<style>.lock[hidden]{display:none}.lock{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;background:rgb(10 10 30/.6);backdrop-filter:blur(20px)}.lock p{color:var(--soft)}</style>
+<div class="sky"></div><div class="sun"></div>
+
+<style>
+.page{min-height:100vh;padding:3.6vh 2.6vw;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:1.6vw}
+.col{background:var(--glass);border:1px solid var(--edge);border-radius:clamp(20px,1.6vw,34px);backdrop-filter:blur(26px) saturate(1.15);-webkit-backdrop-filter:blur(26px) saturate(1.15);padding:clamp(18px,3vh,46px) clamp(18px,1.7vw,38px);display:flex;flex-direction:column;gap:2.4vh}
+h2{margin:0;font:400 clamp(24px,2vw,44px)/1.1 Fraunces,serif;letter-spacing:-.01em}
+h3{margin:0 0 .8vh;font:500 clamp(13px,.9vw,19px)/1.2 Fraunces,serif;color:var(--soft);display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid var(--line);padding-bottom:.9vh}
+h3 span{color:var(--faint);font-weight:400}
+.sw{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--k);margin-right:.5em;vertical-align:.08em;flex:none}
+.none{color:var(--faint);font-style:italic}
+</style>
+<div class="page">
+
+<style>
+.c1{align-items:stretch}
+.hi{text-align:center;color:var(--soft);font-size:clamp(16px,1.25vw,27px)}
+.clock{text-align:center;font:200 clamp(60px,6.6vw,150px)/.88 Outfit,sans-serif;letter-spacing:-.03em;text-shadow:0 0 50px rgb(255 220 180/.45);margin-top:.3vh}
+.wx{text-align:center;color:var(--soft);font-size:clamp(14px,1.05vw,23px)}
+.wx b{font:300 1.5em Outfit,sans-serif;color:var(--ink);margin-right:.25em}
+.go{border-top:1px solid var(--line);padding-top:1.4vh;text-align:center}
+.go .lab{color:var(--soft);font-size:clamp(14px,1vw,22px)}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8vw;margin:.6vh 0 .2vh;font-size:clamp(14px,1vw,22px)}
+.route .ln{position:relative;height:2px;background:linear-gradient(90deg,rgb(255 255 255/.3),#fff)}
+.route .ln::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid #fff;border-right:0}
+.route .car{position:absolute;top:-7px;left:var(--p,0%);width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;translate:-50% 0;transition:left 1s linear}
+.cd{font:200 clamp(36px,3.1vw,68px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:1vh}
+.cd small{font-size:.38em;color:var(--soft);margin:0 .35em 0 .1em;letter-spacing:0}
+.go .sub{color:var(--faint);font-size:clamp(12px,.85vw,18px);margin-top:.8vh}
+.go.late .cd{color:var(--hot)}
+.go.late .lab{color:var(--hot);font-weight:600}
+.fit ul{list-style:none;margin:0;padding:0}
+.fit li{padding:.55vh 0;font-size:clamp(14px,1.02vw,22px);color:var(--soft)}
+.fit li::before{content:"·";margin-right:.5em;color:var(--ink)}
+.rem{margin-top:1vh}
+.gr{list-style:none;margin:0;padding:0}
+.gr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6em;padding:.5vh 0;border-bottom:1px solid var(--line)}
+.gr li:last-child{border-bottom:0}
+.gr .n{font-size:clamp(13px,.95vw,20px)}
+.gr .g{font:300 clamp(18px,1.4vw,30px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;align-self:center;grid-row:1/3;grid-column:2}
+.gr .m{color:var(--faint);font-size:clamp(11px,.72vw,15px);line-height:1.25}
+.gr li.low .g{color:var(--hot);font-weight:400}
+.gr li.pri .n{font-weight:500}
+.gr li.rest{display:flex;flex-wrap:wrap;gap:.3vh 1.1em;font-size:clamp(12px,.82vw,17px);color:var(--soft)}
+.gr li.rest b{font:400 1.15em Outfit,sans-serif;color:var(--ink)}
+#rem{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.4em}
+#rem li{display:flex;align-items:center;gap:.7em;padding:.6vh 0;font-size:clamp(16px,1.2vw,26px)}
+#rem li::before{content:"";width:1em;height:1em;border:1.5px solid rgb(255 255 255/.7);border-radius:6px;flex:none}
+</style>
+<section class="col c1">
+  <div class="hi" id="hi">Buenos días, Samanta</div>
+  <div class="clock" id="clock">7:00</div>
+  <div class="wx" id="wx">—</div>
+  <div class="go" id="go">
+    <div class="lab" id="goLab">Tiempo para salir</div>
+    <div class="route"><span>Casa</span><span class="ln"><i class="car" id="car"></i></span><span>USFQ</span></div>
+    <div class="cd" id="cd">—</div>
+    <div class="sub" id="goSub"></div>
+  </div>
+  <div class="rem">
+    <h3>Cómo vas <span id="grFecha"></span></h3>
+    <ul class="gr" id="gr"></ul>
+    <h3 style="margin-top:1.6vh">Tu agenda hoy <span>Outlook</span></h3>
+    <ul class="gr" id="ag"></ul>
+  </div>
+</section>
+
+<style>
+.hw{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1.1vw;align-items:baseline;padding:1.6vh 0;border-bottom:1px solid var(--line)}
+.hw:last-child{border-bottom:0}
+.hw time{font:300 clamp(24px,1.9vw,42px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hw .t{font-size:clamp(20px,1.5vw,33px);line-height:1.15}
+.hw .m{display:block;margin-top:.35em;color:var(--soft);font-size:clamp(13px,.9vw,20px)}
+.hw.urg time,.hw.urg .left{color:var(--hot)}.hw.urg .left{font-weight:600}
+.hw.past{opacity:.45}
+.wk{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:1vw;align-items:baseline;padding:1.1vh 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk .d{font:400 clamp(13px,.95vw,20px) Outfit,sans-serif;color:var(--soft);text-transform:capitalize}
+.wk .d b{display:block;font-weight:300;font-size:1.6em;color:var(--ink);line-height:1}
+.wk .t{font-size:clamp(16px,1.15vw,25px);line-height:1.2}
+.wk .m{display:block;color:var(--faint);font-size:clamp(12px,.82vw,18px);margin-top:.2em}
+.pri .t::after,.xc.big.pri .n::after{content:"prioridad";font:500 .5em/1 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-left:.7em;padding:.35em .6em;border-radius:999px;background:rgb(255 255 255/.2);vertical-align:.3em;white-space:nowrap}
+.hw.pri .t{font-weight:500}.wk.pri .t,.topics .pri .t{font-weight:500}
+.xc.pri{border-color:rgb(255 255 255/.45);background:rgb(255 255 255/.14)}
+.note{margin:auto 0 0;color:var(--faint);font-size:clamp(11px,.72vw,15px)}
+</style>
+<section class="col">
+  <h2>Deberes y entregas</h2>
+  <div><h3>Hoy <span id="nH"></span></h3><div id="hw"></div></div>
+  <div><h3>Semana <span id="nS"></span></h3><div id="week"></div></div>
+  <p class="note" id="status"></p>
+</section>
+
+<style>
+.topics{list-style:none;margin:0;padding:0}
+.topics li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2vh .7em;padding:1vh 0;border-bottom:1px solid var(--line)}
+.topics li:last-child{border-bottom:0}
+.topics .t{font-size:clamp(16px,1.2vw,26px);line-height:1.2}
+.topics .m{grid-column:2;color:var(--faint);font-size:clamp(12px,.82vw,18px)}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8vw}
+.xc{border:1px solid var(--edge);background:rgb(255 255 255/.08);border-radius:18px;padding:1.6vh 1vw;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.4vh}
+.xc.big{grid-column:1/-1;padding:2.4vh 1vw}
+.xc .n{font-size:clamp(13px,.95vw,21px);line-height:1.2}
+.xc.big .n{font-size:clamp(16px,1.2vw,26px)}
+.xc .v{font:200 clamp(28px,2.2vw,50px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.xc.big .v{font-size:clamp(48px,4.2vw,92px)}
+.xc .v small{font-size:.36em;color:var(--soft);margin-left:.2em}
+.xc .m{color:var(--faint);font-size:clamp(11px,.78vw,17px)}
+.xc.tbd{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:1.2vh 1.2vw;text-align:left}
+.xc.tbd .m{flex-basis:100%}
+.xc.tbd .v{font-size:clamp(18px,1.3vw,28px);color:var(--faint);font-family:Fraunces,serif;font-style:italic;font-weight:300}
+.xc.soon{border-color:rgb(255 190 170/.6);background:var(--hotbg)}.xc.soon .v{color:var(--hot)}
+@media(max-width:640px){.page{grid-template-columns:minmax(0,1fr)}.rem{margin-top:0}}
+@media(max-width:1100px) and (min-width:641px){.page{padding:14px;gap:10px}.col{padding:16px 14px;border-radius:18px;gap:14px}body{font-size:13px}.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="col">
+  <h2>Pruebas y exámenes</h2>
+  <div><h3>Temas de estudio hoy</h3><ul class="topics" id="topics"></ul></div>
+  <div style="margin-top:auto"><h3>Cuenta regresiva <span>pruebas departamentales y finales</span></h3><div class="ex" id="ex"></div></div>
+</section>
+</div>
+
+<script>
+{
+// ---- Datos: llegan cifrados en datos.enc y se descifran con la clave del enlace (#k=...) ----
+let D=null,C={},PRIO=[],SCHED=[],TERM_END=new Date(0),COMMUTE=15,EARLY=5;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const toMin=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const dayStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const pr=c=>PRIO.includes(c)?0:1;
+const hm=d=>`${d.getHours()}:${p2(d.getMinutes())}`;
+const SKY=[[0,['#070a1c','#121436','#24204a','#3a2a55','#8f7fc0','88%']],[5,['#16143a','#4b2f6b','#c9667a','#ffb27a','#ffd9a0','70%']],[8,['#2a3f7a','#6a6fb0','#e39a9a','#ffd1a1','#fff0d0','42%']],[11,['#2c5d9e','#5b8fc8','#a9b9d8','#f3d4b8','#fff6e0','22%']],[16,['#3b3a7a','#8a5a8f','#e07e6e','#ffb66e','#ffd8a0','55%']],[19,['#0d1030','#2a1f52','#5a3566','#8a4a5e','#c79aa8','86%']]];
+
+function getKey(){
+ const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+ if(m){try{localStorage.setItem('tablero-k',m[1])}catch(e){}return m[1]}
+ try{return localStorage.getItem('tablero-k')}catch(e){return null}
+}
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+async function load(){
+ const k=getKey();if(!k){$('lock').hidden=false;return}
+ try{
+  const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+  const raw=b64((await (await fetch('datos.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+  D=JSON.parse(new TextDecoder().decode(plain));
+  const cf=D.config;C=cf.materias;PRIO=cf.prioridad||[];SCHED=cf.horario||[];TERM_END=new Date(cf.finClases);
+  EARLY=cf.trayecto?.antes??5;COMMUTE=D.trafico?.min??cf.trayecto?.minutos??15;
+  $('lock').hidden=true;daily();tick();
+ }catch(e){if(!D){$('lock').hidden=false;$('lock').querySelector('p').textContent='No pude abrir los datos. Revisa que la dirección tenga la clave correcta.'}}
+}
+
+function daily(){
+ if(!D)return;
+ const now=new Date(),day0=dayStart(now),h=now.getHours(),m=h*60+now.getMinutes(),cf=D.config;
+ const sky=[...SKY].reverse().find(([s])=>h>=s)[1],r=document.documentElement.style;
+ ['--s1','--s2','--s3','--s4','--sun'].forEach((k,i)=>r.setProperty(k,sky[i]));r.setProperty('--sy',sky[5]);
+ $('hi').textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+', '+(cf.nombre||'');
+ const w=D.clima;$('wx').innerHTML=w?`<b>${w.temp}°</b>${esc(w.desc)} · ${w.max}° / ${w.min}°${w.lluvia>=50?` · ${w.lluvia}% lluvia`:''}`:'';
+ const tasks=D.tareas.filter(t=>C[t.c]).map(t=>{const due=new Date(t.due);return {...t,due,d:Math.round((dayStart(due)-day0)/864e5),h:`${p2(due.getHours())}:${p2(due.getMinutes())}`}}).filter(t=>t.d>=0&&t.due>now-36e5);
+ const hoy=tasks.filter(t=>t.d===0).sort((a,b)=>a.due-b.due);
+ $('nH').textContent=hoy.length?`${hoy.length} ${hoy.length===1?'entrega':'entregas'}`:'';
+ $('hw').innerHTML=hoy.length?hoy.map(t=>{const left=toMin(t.h)-m,past=left<=0;
+  const p=past?'ya pasó':left<60?`faltan ${left} min`:`faltan ${Math.floor(left/60)} h ${p2(left%60)}`;
+  return `<div class="hw ${past?'past':left<180?'urg':''} ${pr(t.c)?'':'pri'}" style="--k:${C[t.c].k}"><time>${esc(t.h)}</time><div><div class="t">${esc(t.t)}</div><span class="m"><i class="sw"></i>${esc(C[t.c].s)} · <span class="left">${p}</span></span></div></div>`}).join('')
+  :'<div class="none">Hoy no tienes entregas</div>';
+ const wk=tasks.filter(t=>t.d>=1&&t.d<=7).sort((a,b)=>a.due-b.due);
+ $('nS').textContent=wk.length||'';
+ $('week').innerHTML=wk.length?wk.slice(0,5).map(t=>`<div class="wk ${pr(t.c)?'':'pri'}" style="--k:${C[t.c].k}"><div class="d">${t.d===1?'mañana':esc(t.due.toLocaleDateString('es-EC',{weekday:'short'}).replace('.',''))}<b>${t.due.getDate()}</b></div><div><span class="t">${esc(t.t)}</span><span class="m"><i class="sw"></i>${esc(C[t.c].s)} · ${esc(t.h)}</span></div></div>`).join('')
+  :'<div class="none">Nada pendiente esta semana</div>';
+ const tp=(cf.temas||[]).filter(x=>C[x.c]&&new Date(x.hasta)>now).sort((a,b)=>pr(a.c)-pr(b.c));
+ $('topics').innerHTML=tp.length?tp.slice(0,3).map(x=>`<li class="${pr(x.c)?'':'pri'}" style="--k:${C[x.c].k}"><i class="sw" style="margin-top:.45em"></i><span class="t">${esc(x.t)}</span><span class="m">${esc(C[x.c].s)} · ${esc(x.porque)}</span></li>`).join(''):'<li class="none">Nada urgente que estudiar hoy</li>';
+ const notas=cf.notas||{lista:[]},fmt=g=>typeof g==='number'?(g===10?'10':g.toFixed(1)):esc(g);
+ $('grFecha').textContent=notas.fecha?`notas de D2L · ${notas.fecha}`:'';
+ const gs=notas.lista.filter(x=>C[x.c]);
+ $('gr').innerHTML=gs.filter(x=>!pr(x.c)).map(x=>`<li class="${typeof x.g==='number'&&x.g<7?'low':''} pri"><span class="n"><i class="sw" style="--k:${C[x.c].k}"></i>${esc(C[x.c].s)}</span><span class="g">${fmt(x.g)}</span><span class="m">${esc(x.msg)}</span></li>`).join('')
+  +`<li class="rest">${gs.filter(x=>pr(x.c)).map(x=>`<span><i class="sw" style="--k:${C[x.c].k}"></i>${esc(C[x.c].s)} <b>${fmt(x.g)}</b></span>`).join('')}</li>`;
+ const ag=(D.agenda||[]).map(e=>({...e,i:new Date(e.inicio)}));
+ $('ag').innerHTML=ag.length?ag.slice(0,4).map(e=>`<li class="${e.i<now&&!e.todoElDia?'low-op':''}"><span class="n">${esc(e.t)}</span><span class="g" style="font-size:1em">${e.todoElDia?'todo el día':hm(e.i)}</span></li>`).join(''):'<li class="none">Nada en tu calendario hoy</li>';
+ const up=new Date(D.actualizado),mins=Math.round((now-up)/6e4);
+ $('status').textContent=`Actualizado ${mins<1?'recién':mins<60?`hace ${mins} min`:'a las '+hm(up)}${D.trafico?` · tráfico ahora: ${D.trafico.min} min a la U${D.trafico.retraso?` (+${D.trafico.retraso} por tráfico)`:''}`:''}${D.errores?.length?` · sin conexión con: ${D.errores.join(', ')}`:''}`;
+ exams(now);
+}
+
+function exams(now){
+ const up=(D.config.examenes||[]).filter(x=>C[x.c]&&(!x.cuando||new Date(x.cuando)>now)).sort((a,b)=>pr(a.c)-pr(b.c)||(a.cuando?new Date(a.cuando):1e15)-(b.cuando?new Date(b.cuando):1e15));
+ $('ex').innerHTML=up.slice(0,3).map((x,i)=>{
+  const big=i===0&&x.cuando&&!pr(x.c),head=`<div class="n"><i class="sw" style="--k:${C[x.c].k}"></i>${esc(C[x.c].s)} · ${esc(x.nombre)}</div>`;
+  if(!x.cuando)return `<div class="xc tbd ${pr(x.c)?'':'pri'}">${head}<div class="v">por confirmar</div><div class="m">${esc(x.nota||'')}</div></div>`;
+  const w=new Date(x.cuando),ms=w-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+  const v=dd?`${dd}<small>d</small> ${hh}<small>h</small>`:`${hh}<small>h</small> ${mm}<small>min</small>`;
+  return `<div class="xc ${big?'big':''} ${ms<3*864e5?'soon':''} ${pr(x.c)?'':'pri'}">${head}<div class="v">${v}</div><div class="m">${esc(cap(w.toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'short'})))} · ${hm(w)} · ${esc(x.nota||'')}</div></div>`}).join('');
+}
+
+function tick(){
+ const now=new Date(),day0=dayStart(now);
+ $('clock').textContent=hm(now);
+ if(!D)return;
+ if(now.getSeconds()===0)daily();
+ const classes=now>TERM_END?[]:SCHED.filter(s=>s.dias.includes(now.getDay())).sort((a,b)=>a.h.localeCompare(b.h));
+ const first=classes[0],go=$('go');
+ if(!first){go.className='go';$('goLab').textContent='Tiempo para salir';$('cd').textContent='Hoy no hay clases';$('cd').style.fontSize='clamp(22px,1.8vw,40px)';$('goSub').textContent='Disfruta tu día';$('car').style.setProperty('--p','0%');return}
+ $('cd').style.fontSize='';
+ const start=new Date(day0.getTime()+toMin(first.h)*6e4),leave=new Date(start-(COMMUTE+EARLY)*6e4),ms=leave-now;
+ if(now>=start){go.className='go';$('goLab').textContent='Ya empezaron tus clases';$('cd').textContent='—';$('goSub').textContent='';$('car').style.setProperty('--p','100%');return}
+ const via=D.trafico?`${COMMUTE} min con el tráfico de ahora`:`~${COMMUTE} min en carro`;
+ if(ms<=0){go.className='go late';$('goLab').textContent='¡Ya deberías salir!';$('cd').innerHTML=`${Math.ceil((start-now)/6e4)}<small>min</small>`;$('goSub').textContent=`para ${C[first.c].s} a las ${first.h} · ${via}`;
+  $('car').style.setProperty('--p',Math.min(100,Math.max(0,100-(start-now)/(COMMUTE*6e4)*100)).toFixed(1)+'%');return}
+ go.className='go';$('goLab').textContent='Tiempo para salir';
+ const H=Math.floor(ms/36e5),M=Math.floor(ms%36e5/6e4),S=Math.floor(ms%6e4/1e3);
+ $('cd').innerHTML=(H?`${H}<small>h</small>`:'')+`${H?p2(M):M}<small>min</small>${p2(S)}<small>s</small>`;
+ $('goSub').textContent=`Sal a las ${hm(leave)} · ${C[first.c].s} a las ${first.h} · ${via}`;
+ $('car').style.setProperty('--p','0%');
+}
+tick();load();
+const timer=setInterval(tick,1000),refresh=setInterval(load,5*60*1000);
+}
+</script>
+</body>
+</html>
