@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b3172b,#4a0a14);--card:light-dark(#fffaf2,#1f1a1b);--ink:light-dark(#2a1a1c,#f6ece4);--soft:light-dark(#7a6266,#b9a8a3);--pine:light-dark(#0f6b45,#3ccf8e);--gold:#f2c14e;--line:light-dark(#ecdccf,#3a3132)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(circle at 12% 8%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff1c 0 2px,transparent 3px);background-size:90px 90px,130px 130px}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input{font:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 60px}
+.top{color:#fff;text-align:center;margin-bottom:22px}
+.top h1{font-size:clamp(36px,8vw,52px);font-weight:900}
+.top .grupo{display:inline-block;margin-top:10px;background:#fff2;border-radius:99px;padding:4px 16px;font-weight:800;font-size:18px}
+.top p{margin:10px 0 0;opacity:.9}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 12px 30px #0004;margin-bottom:18px}
+.card h2{font-size:24px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 180px}
+input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:transparent;color:var(--ink);font-size:16px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--pine);color:#fff}
+.btn.gold{background:var(--gold);color:#3a2300}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.err{color:light-dark(#b3172b,#ff8a96);font-weight:700}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.who button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;padding:8px}
+.who button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;list-style:none;padding:0}
+.chips li{display:flex;align-items:center;gap:4px;background:light-dark(#f6e6dc,#2c2425);border-radius:99px;padding:4px 4px 4px 14px;font-weight:600}
+.chips button{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--soft);cursor:pointer;font-size:18px}
+.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.extras label,.lbl{font-size:14px;font-weight:700;color:var(--soft)}
+@media(max-width:480px){.extras{grid-template-columns:minmax(0,1fr)}}
+details.card summary{cursor:pointer;font-weight:800;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:14px}
+.link{word-break:break-all;font-size:13px;background:light-dark(#f6e6dc,#2c2425);border-radius:12px;padding:10px;margin:10px 0}
+.overlay{position:fixed;inset:0;background:#1a0508e6;display:grid;place-items:center;padding:16px;z-index:9}
+.tag{position:relative;width:min(360px,100%);background:#fffaf2;color:#2a1a1c;border-radius:18px;padding:46px 24px 26px;text-align:center;box-shadow:0 20px 50px #0008;animation:swing .7s ease-out}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#b3172b;box-shadow:inset 0 0 0 4px var(--gold)}
+.tag .rib{position:absolute;top:-60px;left:50%;width:4px;height:76px;background:var(--gold);transform:translateX(-50%)}
+.tag small{display:block;color:#7a6266;font-weight:700}
+.tag .big{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(34px,10vw,48px);line-height:1.05;color:#b3172b;margin:10px 0;overflow-wrap:anywhere}
+.tag .meta{font-size:14px;color:#0f6b45;font-weight:700;margin-bottom:12px}
+.tag p{margin:0 0 8px}
+.tag .btn{width:100%;margin-top:8px}
+.tag .btn.ghost{color:#2a1a1c;border-color:#ecdccf}
+.lista{list-style:none;padding:0;margin:10px 0}
+.lista li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lista li span{flex:1 1 110px;font-weight:700}
+.pinv{font-size:22px;letter-spacing:.15em;color:light-dark(#b3172b,#ff8a96)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+@keyframes swing{0%{transform:rotate(-8deg) translateY(-20px);opacity:0}60%{transform:rotate(3deg)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Amigo Secreto</h1>
+  <div class="grupo" id="grupoNom">Amigo secretooo</div>
+  <p id="sub">Toca tu nombre, pon tu PIN y descubre a quién le regalas.</p>
+</header>
+
+<section class="card" id="elegir" hidden>
+  <h2>¿Quién eres?</h2>
+  <p class="hint" style="margin:0 0 12px">Toca tu nombre y pon el PIN que te mandaron por privado. <b>Solo lo puedes ver una vez</b>, así que fíjate bien.</p>
+  <div class="who" id="who"></div>
+  <p class="hint" id="meta"></p>
+</section>
+
+<details class="card" id="org">
+  <summary>🎅 Organizadora: hacer el sorteo</summary>
+  <div id="orgForm">
+    <label class="lbl" for="gnom">Nombre del grupo</label>
+    <input id="gnom" maxlength="40" style="margin-bottom:14px">
+    <form class="row" id="fAdd">
+      <input id="nom" placeholder="Agregar otra persona" autocomplete="off" maxlength="30">
+      <button class="btn" type="submit">Agregar</button>
+    </form>
+    <ul class="chips" id="chips"></ul>
+    <p class="hint" id="cuenta"></p>
+    <div class="extras">
+      <div><label for="pres">Presupuesto (opcional)</label><input id="pres" placeholder="ej. $15"></div>
+      <div><label for="fecha">Fecha del intercambio (opcional)</label><input id="fecha" placeholder="ej. 20 de diciembre"></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn gold" id="sortear" style="flex:1" disabled>Sortear</button></div>
+  </div>
+  <div id="orgListo" hidden>
+    <p style="margin:0"><b>¡Listo!</b> Haz dos cosas:</p>
+    <p style="margin:8px 0 0"><b>1.</b> Manda a cada amiga su PIN <b>por privado</b>. Hazlo antes de cerrar la página: esta lista no se vuelve a mostrar.</p>
+    <ul class="lista" id="pins"></ul>
+    <p style="margin:8px 0 0"><b>2.</b> Manda este link al grupo:</p>
+    <div class="link" id="linkTxt"></div>
+    <div class="row"><button class="btn" id="copiar" style="flex:1">Copiar mensaje para el grupo</button></div>
+    <button class="btn ghost" id="otra" style="margin-top:10px">Hacer otro sorteo</button>
+  </div>
+</details>
+</div>
+
+<div class="overlay" id="ov" hidden><div class="tag" role="dialog" aria-modal="true"><span class="rib"></span><div id="tagIn"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+/* Cada resultado va cifrado con el PIN de esa persona: sin su PIN no se puede leer. */
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const clave=(id,i,pin)=>sha(`${id}:${i}:${pin}:k`);
+const check=async(id,i,pin)=>hex(await sha(`${id}:${i}:${pin}:c`)).slice(0,10);
+async function cifrar(s,id,i,pin){const k=await clave(id,i,pin);return hex(Array.from(new TextEncoder().encode(s),(x,j)=>x^k[j%32]))}
+async function descifrar(h,id,i,pin){const k=await clave(id,i,pin);const b=new Uint8Array(h.length/2);for(let j=0;j<b.length;j++)b[j]=parseInt(h.substr(j*2,2),16)^k[j%32];return new TextDecoder().decode(b)}
+const b64e=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{try{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))));return o&&o.id&&Array.isArray(o.n)&&Array.isArray(o.p)&&Array.isArray(o.h)?o:null}catch(e){return null}};
+const metaTxt=g=>[g.pr&&`Presupuesto: ${g.pr}`,g.f&&`Intercambio: ${g.f}`].filter(Boolean).join(' · ');
+function mostrar(html){$('tagIn').innerHTML=html;$('ov').hidden=false;$('ov').querySelector('input,button')?.focus()}
+function cerrar(){$('ov').hidden=true}
+async function copiar(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='¡Copiado!'}catch(x){b.textContent='Cópialo a mano'}setTimeout(()=>b.textContent=o,1800)}
+
+/* ---------- Ver resultado ---------- */
+let grupo=null;
+const visto=i=>ls.get(`as-${grupo.id}-${i}`)==='1';
+function pintarNombres(){$('who').innerHTML=grupo.n.map((n,i)=>`<button data-i="${i}" ${visto(i)?'disabled':''}>${esc(n)}</button>`).join('')}
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,n=grupo.n[i];
+  mostrar(`<small>Hola</small><div class="big">${esc(n)}</div><p>Pon tu PIN. Solo lo vas a ver <b>una vez</b>, que nadie esté mirando 👀</p><form id="fPin"><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN" style="text-align:center;font-size:24px;font-weight:800;letter-spacing:.3em;color:#2a1a1c;border-color:#ecdccf"><p class="err" id="pinErr" style="font-size:14px;margin:6px 0 0"></p><button class="btn" type="submit">Ver mi amigo secreto</button></form><button class="btn ghost" id="no">Volver</button>`);
+  $('no').onclick=cerrar;
+  $('fPin').onsubmit=async ev=>{ev.preventDefault();const pin=$('pin').value.trim();
+    if(await check(grupo.id,i,pin)!==grupo.h[i]){$('pinErr').textContent='Ese no es el PIN de '+n+'.';$('pin').select();return}
+    const r=await descifrar(grupo.p[i],grupo.id,i,pin);
+    ls.set(`as-${grupo.id}-${i}`,'1');pintarNombres();
+    mostrar(`<small>${esc(n)}, tú le regalas a…</small><div class="big">${esc(r)}</div><div class="meta">${esc(metaTxt(grupo))}</div><p style="font-size:14px">Anótalo o recuérdalo: no se vuelve a mostrar.</p><button class="btn" id="ok">Ya lo memoricé</button>`);
+    $('ok').onclick=cerrar;
+  };
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ok'))cerrar()});
+
+/* ---------- Organizadora ---------- */
+let borrador={g:'4 babys 🍑🫦',nombres:['Sami','Ale','Ari','Marti'],pres:'',fecha:''};
+try{const b=JSON.parse(ls.get('asBorrador2')||'null');if(b&&Array.isArray(b.nombres))borrador={...borrador,...b}}catch(e){}
+const guardar=()=>ls.set('asBorrador2',JSON.stringify(borrador));
+function pintarBorrador(){
+  guardar();
+  $('gnom').value=borrador.g;$('pres').value=borrador.pres;$('fecha').value=borrador.fecha;
+  $('chips').innerHTML=borrador.nombres.map((n,i)=>`<li>${esc(n)}<button type="button" data-i="${i}" aria-label="Quitar ${esc(n)}">×</button></li>`).join('');
+  const k=borrador.nombres.length;
+  $('cuenta').textContent=k<3?`Agrega al menos 3 personas (llevas ${k}).`:`${k} personas listas.`;
+  $('sortear').disabled=k<3;
+}
+$('fAdd').addEventListener('submit',e=>{e.preventDefault();const v=$('nom').value.trim();if(!v)return;
+  if(borrador.nombres.some(n=>n.toLowerCase()===v.toLowerCase())){$('cuenta').textContent=`«${v}» ya está en la lista.`;return}
+  borrador.nombres.push(v);$('nom').value='';pintarBorrador();$('nom').focus()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;borrador.nombres.splice(+b.dataset.i,1);pintarBorrador()});
+for(const [id,k] of [['gnom','g'],['pres','pres'],['fecha','fecha']])$(id).addEventListener('input',e=>{borrador[k]=e.target.value;guardar()});
+
+let linkFinal='',listos=[];
+$('sortear').addEventListener('click',async()=>{
+  $('sortear').disabled=true;
+  const n=[...borrador.nombres],a=[...n];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const dest={};a.forEach((x,i)=>dest[x]=a[(i+1)%a.length]); /* un solo círculo: nadie se saca a sí misma */
+  const id=Math.random().toString(36).slice(2,8);
+  const pins=n.map(()=>String(Math.floor(1000+Math.random()*9000)));
+  const g={id,g:borrador.g.trim(),n,p:[],h:[],pr:borrador.pres.trim(),f:borrador.fecha.trim()};
+  for(let i=0;i<n.length;i++){g.p.push(await cifrar(dest[n[i]],id,i,pins[i]));g.h.push(await check(id,i,pins[i]))}
+  linkFinal=location.href.split('#')[0]+'#'+b64e(g);
+  listos=n.map((x,i)=>[x,pins[i]]);
+  $('linkTxt').textContent=linkFinal;
+  $('pins').innerHTML=listos.map(([x,p],i)=>`<li><span>${esc(x)}</span><b class="pinv">${p}</b><button class="btn sm" data-c="${i}">Copiar su mensaje</button></li>`).join('');
+  $('orgForm').hidden=true;$('orgListo').hidden=false;$('sortear').disabled=false;
+});
+$('pins').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const [x,p]=listos[+b.dataset.c];
+  copiar(b,`🤫 ${x}, tu PIN del amigo secreto es ${p}. No se lo digas a nadie. Abre el link del grupo, toca tu nombre y pon tu PIN.`)});
+$('copiar').addEventListener('click',e=>copiar(e.currentTarget,`🎄 ¡Ya está el sorteo del amigo secreto de ${borrador.g.trim()||'el grupo'}! Abre este link, toca tu nombre y pon el PIN que te mandé por privado. Ojo: solo se ve una vez 🤫\n${linkFinal}`));
+$('otra').addEventListener('click',()=>{listos=[];$('pins').innerHTML='';$('orgForm').hidden=false;$('orgListo').hidden=true});
+
+/* ---------- Arranque ---------- */
+pintarBorrador();
+const FIJO={"id": "jbeyhy", "g": "Amigo secretooo", "n": ["Agus", "Ale", "Ari", "Valita", "Marti", "Sami"], "p": ["b79e295f6abe", "59708d1a", "36af3b", "da76a4fedc", "6894eb", "d0338318"], "h": ["92a6995c26", "9c2a2b8511", "1de4d93a41", "e97742ba2d", "b2ee6756a2", "8031d21109"], "pr": "", "f": ""}; /* sorteo guardado: el link corto ya lo muestra */
+const g0=location.hash.length>1?b64d(location.hash.slice(1)):FIJO;
+if(g0){grupo=g0;$('grupoNom').textContent=g0.g||'Amigo Secreto';$('elegir').hidden=false;$('meta').textContent=metaTxt(g0);pintarNombres()}
+else{$('org').open=true;$('sub').textContent='Pon los nombres, sortea y manda el link al grupo.'}
+}
+</script>
+</body>
+</html>
